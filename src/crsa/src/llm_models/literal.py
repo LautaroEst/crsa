@@ -203,4 +203,5 @@ class LLMLiteral:
         self.past_utterances.append({"utterance": ground_truth_utt, "speaker": speaker})
         # self.past_speaker_dist.append(self.turns_history[-1].speaker.as_df.loc[meaning_S,:].values.reshape(-1))
         # self.past_speaker_dist.append(np.ones(len(utterances), dtype=float) / len(utterances))
-        self.past_speaker_dist.append(lexicon[:, meaning_S_idx].copy())
+        speaker_dist = lexicon[:, meaning_S_idx].copy()
+        self.past_speaker_dist.append(speaker_dist / speaker_dist.sum()) # S(u|m), normalised over u (Eq. 8)
