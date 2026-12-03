@@ -68,7 +68,7 @@ class Speaker:
         prior_a = prior_ab.sum(axis=1, keepdims=True) # P(a)
         prior_ab[prior_ab <= ZERO] = ZERO
         prior_a[prior_a <= ZERO] = ZERO
-        prior_by_given_a = prior / prior_a # P(b,y|a)
+        prior_by_given_a = prior / prior_a[:, :, np.newaxis] # P(b,y|a)
 
         # Compute the log_listener
         listener_arr = listener.as_array.copy()
